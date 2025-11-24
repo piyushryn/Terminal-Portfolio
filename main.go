@@ -23,7 +23,6 @@ type Project struct {
 	Title       string
 	Description string
 	Tech        string
-	Link        string
 }
 
 // Styles
@@ -72,39 +71,49 @@ func initialModel(s ssh.Session) (tea.Model, []tea.ProgramOption) {
 			Title:       "OP_Invoicer",
 			Description: "Full-stack invoice generation tool with PDF export, user auth, and dynamic templates.",
 			Tech:        "Next.js, Node.js, Firebase, PDF.js, TailwindCSS",
-			Link:        "github.com/piyushdps/OP_Invoicer",
 		},
 		{
 			Title:       "autoAlive",
 			Description: "WebRTC-based monitoring and attendance platform for BigBlueButton with real-time metrics.",
 			Tech:        "React, Node.js, WebSockets, WebRTC, D3.js",
-			Link:        "github.com/piyushdps/autoAlive",
+			// Link:        "github.com/piyushdps/autoAlive",
 		},
 		{
 			Title:       "Acharya Connect",
 			Description: "LinkedIn-style MERN stack web app for tech professionals with voice navigation.",
 			Tech:        "MongoDB, Express.js, React, Node.js",
-			Link:        "github.com/piyushdps",
+			// Link:        "github.com/piyushdps",
 		},
 		{
 			Title:       "Habba21",
 			Description: "Event management platform for college fest with volunteer registration and PDF generation.",
 			Tech:        "Next.js, Express.js, MongoDB, Bootstrap, JWT",
-			Link:        "github.com/piyushdps/Habba21-apl-and-volunteer",
+			// Link:        "github.com/piyushdps/Habba21-apl-and-volunteer",
 		},
 		{
 			Title:       "Terminal SSH Portfolio",
 			Description: "This interactive SSH-based portfolio you're using right now!",
 			Tech:        "Go, Bubble Tea, Wish, Lipgloss",
-			Link:        "github.com/piyusharyan/terminal-portfolio",
+			// Link:        "github.com/piyusharyan/terminal-portfolio",
 		},
 	}
 
 	experiences := []Experience{
 		{
 			Position: "Software Development Engineer - 2",
+			Company:  "imagekit.io",
+			Period:   "Aug 2025 – Present",
+			Description: []string{
+				"Transforming images & videos programmatically",
+				"Simplifying and elevating how teams manage, process, and deliver media",
+				"Developing aDigital Asset Management (DAM) platform ",
+			},
+			Technologies: []string{"React", "Rust", "Node", "Zustand", "TypeScript", "Go", "Javascript"},
+		},
+		{
+			Position: "Software Development Engineer - 2",
 			Company:  "smallcase Technologies Pvt Ltd",
-			Period:   "Oct 2024 – Present",
+			Period:   "Oct 2024 – Aug 2025",
 			Description: []string{
 				"Owner of multiple frontend repositories in Gateway team",
 				"Led US Equity transaction onboarding with digilocker KYC integration",
@@ -143,7 +152,7 @@ func initialModel(s ssh.Session) (tea.Model, []tea.ProgramOption) {
 
 	m := &model{
 		name:        "Piyush Aryan",
-		bio:         "SDE-2 @ smallcase Technologies | Full Stack Developer\n\nBuilding scalable fintech products with expertise in MERN stack and Go.\n2+ years of experience delivering production-grade systems in regulated environments.",
+		bio:         "SDE-2 @ imagekit.io | Full Stack Developer\n\nBuilding scalable products with expertise in MERN stack and Go.\n3+ years of experience delivering production-grade systems in regulated environments.",
 		location:    "Bengaluru, India",
 		email:       "piyusharyanofficial@gmail.com",
 		github:      []string{"github.com/piyushdps", "github.com/piyushryn"},
@@ -339,9 +348,9 @@ func (m *model) renderAboutFull() string {
 	content = append(content, "")
 	content = append(content, m.styles.Tech.Render("Tech Stack:"))
 	content = append(content, m.styles.Desc.Render("Frontend: React, Next.js, Preact, TypeScript, Zustand, Redux"))
-	content = append(content, m.styles.Desc.Render("Backend: Node.js, Go (Gin Gonic), Express.js"))
+	content = append(content, m.styles.Desc.Render("Backend: Node.js, Go (Gin Gonic),Rust ,Express.js"))
 	content = append(content, m.styles.Desc.Render("Database: MongoDB, SQL"))
-	content = append(content, m.styles.Desc.Render("Tools: Git, Docker, CI/CD, Webpack, Vite"))
+	content = append(content, m.styles.Desc.Render("Tools: Git, Docker, CI/CD, Webpack, Vite, Sharp, NeonRs"))
 
 	return lipgloss.JoinVertical(lipgloss.Left, content...)
 }
@@ -415,7 +424,7 @@ func (m *model) renderProjectsFull() string {
 		if i == m.cursor {
 			content = append(content, m.styles.Desc.Render("  "+proj.Description))
 			content = append(content, m.styles.Tech.Render("  Tech: "+proj.Tech))
-			content = append(content, m.styles.Link.Render("  🔗 "+proj.Link))
+			// content = append(content, m.styles.Link.Render("  🔗 "+proj.Link))
 		}
 
 		content = append(content, "")
